@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML-Based CPU Scheduler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <div>
+          <h1>ML-Based CPU Scheduler</h1>
+          <p>Interactive scheduling simulation</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#prediction">ML Prediction</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <span class="eyebrow">CPU Scheduling Meets ML</span>
+          <h2>ML-Based CPU Scheduler</h2>
+          <p>Visualize process scheduling, compare classic algorithms, and explore an intelligent prediction model for the best strategy.</p>
+          <div class="hero-actions">
+            <a href="#simulator" class="btn btn-primary">Start Simulation</a>
+            <a href="#prediction" class="btn btn-secondary">See ML Prediction</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="pulse-card">
+            <div class="pulse-content">
+              <span>processes</span>
+              <div class="timeline-sample">
+                <div class="step step-a"></div>
+                <div class="step step-b"></div>
+                <div class="step step-c"></div>
+                <div class="step step-d"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cards-grid" id="simulator">
+        <div class="section-header">
+          <h3>Scheduler Simulator</h3>
+          <p>Enter process details and choose an algorithm to simulate CPU scheduling in real time.</p>
+        </div>
+        <div class="simulator-grid">
+          <div class="panel card">
+            <h4>Process Setup</h4>
+            <form id="processForm" class="process-form">
+              <div class="field-row">
+                <label for="processId">Process ID</label>
+                <input id="processId" type="text" placeholder="P1" required />
+              </div>
+              <div class="field-row split">
+                <div>
+                  <label for="arrivalTime">Arrival Time</label>
+                  <input id="arrivalTime" type="number" min="0" step="1" value="0" required />
+                </div>
+                <div>
+                  <label for="burstTime">Burst Time</label>
+                  <input id="burstTime" type="number" min="1" step="1" value="4" required />
+                </div>
+              </div>
+              <div class="field-row">
+                <label for="priority">Priority <span class="hint">(optional)</span></label>
+                <input id="priority" type="number" min="0" step="1" placeholder="1" />
+              </div>
+              <div class="field-row">
+                <label for="algorithm">Algorithm</label>
+                <select id="algorithm">
+                  <option value="FCFS">FCFS</option>
+                  <option value="SJF">SJF</option>
+                  <option value="RR">Round Robin</option>
+                  <option value="Priority">Priority Scheduling</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="timeQuantum">Time Quantum</label>
+                <input id="timeQuantum" type="number" min="1" step="1" value="2" />
+                <small class="hint">Used only for Round Robin</small>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn btn-primary" id="addProcessBtn">Add Process</button>
+                <button type="button" class="btn btn-secondary" id="runSchedulerBtn">Run Scheduler</button>
+              </div>
+            </form>
+            <div class="process-list-card">
+              <h5>Process Queue</h5>
+              <ul id="processList" class="process-list"></ul>
+              <button type="button" class="btn btn-tertiary" id="clearProcessesBtn">Clear Queue</button>
+            </div>
+          </div>
+
+          <div class="panel card output-card">
+            <div class="output-header">
+              <h4>Simulation Result</h4>
+              <div id="loader" class="loader hidden"></div>
+            </div>
+            <div class="output-body">
+              <div class="gantt-card">
+                <h5>Gantt Chart</h5>
+                <div id="ganttChart" class="gantt-chart"></div>
+              </div>
+              <div class="table-card">
+                <h5>Metrics</h5>
+                <div class="table-wrap">
+                  <table id="resultTable">
+                    <thead>
+                      <tr><th>Process</th><th>Waiting</th><th>Turnaround</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section feature-card" id="prediction">
+        <div class="section-header">
+          <h3>ML Prediction</h3>
+          <p>Get a quick recommendation for the best scheduling strategy based on current process workload.</p>
+        </div>
+        <div class="prediction-panel card">
+          <div class="prediction-grid">
+            <div>
+              <label for="predictCount">Process Count</label>
+              <input id="predictCount" type="number" min="1" value="3" />
+            </div>
+            <div>
+              <label for="predictBurst">Avg Burst Time</label>
+              <input id="predictBurst" type="number" min="1" value="5" />
+            </div>
+            <div>
+              <label for="predictPriorityCount">Priority Variation</label>
+              <select id="predictPriorityCount">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="prediction-action">
+              <button id="predictBtn" class="btn btn-primary">Predict Algorithm</button>
+            </div>
+          </div>
+          <div class="prediction-result card result-card" id="predictionResult">
+            <p class="result-label">Recommended Algorithm</p>
+            <h4 id="recommendationText">Choose inputs and click predict</h4>
+            <p class="result-note">The model evaluates workload and priority dynamics for a hint on the best fit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-panel" id="about">
+        <div class="section-header">
+          <h3>About This Project</h3>
+          <p>A learning tool for CPU scheduling concepts, enhanced with a simple ML-based prediction engine and visualization.</p>
+        </div>
+        <div class="about-grid">
+          <article class="card">
+            <h4>Why it matters</h4>
+            <p>CPU scheduling optimizes the execution of processes in a multitasking system. This simulator helps students compare algorithms and understand how scheduling choices impact waiting time and turnaround time.</p>
+          </article>
+          <article class="card">
+            <h4>Technologies Used</h4>
+            <ul>
+              <li>HTML5 & CSS3</li>
+              <li>Vanilla JavaScript</li>
+              <li>Responsive UI design</li>
+              <li>Simulation logic and predictive heuristics</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Student / Project Info</h4>
+            <p>Mini project built for academic and portfolio purposes. It demonstrates algorithm logic, UI interaction, and an approachable predictive recommendation.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
